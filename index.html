@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Дом у реки · Галерея интерьеров</title>
+  <meta name="theme-color" content="#151918">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Галерея интерьеров. Гостиная, детская, спальня, прихожая и ванная.">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="views.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-4.7-1.3 4.1-4.1a4.2 4.2 0 0 1 6 6l-3 3m-1.7 1.7-4.1 4.1a4.2 4.2 0 0 1-6-6l3-3"/></symbol>
+    </defs>
+  </svg>
+  <div class="wrap">
+    <header>
+      <a class="identity" href="#living"><img src="icon.svg" width="36" height="36" alt="">Дом у реки</a>
+      <nav id="rooms" aria-label="Комнаты"></nav>
+      <button class="browse" type="button" aria-haspopup="dialog" aria-controls="all"><svg aria-hidden="true"><use href="#grid"/></svg>Все виды</button>
+    </header>
+    <main aria-label="Галерея" aria-roledescription="карусель">
+      <div class="canvas">
+        <div id="backdrop"></div>
+        <button type="button" id="view" aria-label="Развернуть изображение"><img id="photo" src="images/full/living.webp" fetchpriority="high" alt="Гостиная · От кухни к окну" draggable="false"></button>
+        <button class="round prev" aria-label="Предыдущий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Следующий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round mode" aria-label="Развернуть изображение" title="Развернуть"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="foot">
+        <div class="info" aria-live="polite" aria-atomic="true">
+          <div class="eyebrow" id="zone">Гостиная</div>
+          <h1 id="caption">От кухни к окну</h1>
+        </div>
+        <div class="actions">
+          <span class="number"><b id="position">01</b><span>/</span><span id="count">19</span></span>
+          <button class="copy" aria-label="Скопировать ссылку на этот вид" title="Скопировать ссылку на этот вид"><svg aria-hidden="true"><use href="#link"/></svg></button>
+          <button class="mobile prev" aria-label="Предыдущий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="mobile next" aria-label="Следующий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div id="rail" aria-label="Миниатюры"></div>
+      <div role="status" id="notice"></div>
+    </main>
+  </div>
+  <dialog id="all" aria-labelledby="all-title">
+    <div class="menu"><h2 id="all-title">Все виды</h2><button class="dismiss" aria-label="Закрыть"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div id="overview"></div>
+  </dialog>
+</body>
+</html>
