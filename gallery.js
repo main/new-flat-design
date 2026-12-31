@@ -6,7 +6,7 @@ const overview = $("all");
 const rail = $("rail");
 const rooms = $("rooms");
 const number = n => String(n).padStart(2, "0");
-const path = (i, dir = "full") => "images/" + dir + "/" + views[i][0] + ".webp";
+const path = (i, dir = "full") => "images/" + dir + "/" + (views[i][5] || views[i][0]) + ".webp";
 const buttons = [];
 const roomTabs = new Map();
 let index = 0;
@@ -80,9 +80,8 @@ function syncHash() {
 function go(n, updateUrl = true) {
   clearTimeout(hashTimer);
   index = (n + views.length) % views.length;
-  const [slug, room, title] = views[index];
-  const alternative = ["studio", "desk", "workbench"].includes(slug);
-  $("zone").textContent = room + (alternative ? " · Вариант" : "");
+  const [, room, title] = views[index];
+  $("zone").textContent = room;
   $("caption").textContent = title;
   $("position").textContent = number(index + 1);
   document.title = title + " · Дом у реки";
@@ -104,7 +103,11 @@ function go(n, updateUrl = true) {
     prefetch.src = path(i);
   }
 }
-function fromHash() { go(Math.max(0, views.findIndex(v => "#" + v[0] === location.hash)), false); }
+function fromHash() {
+  const oldName = location.hash.slice(1);
+  const name = oldName === "studio" ? "kids" : oldName === "workbench" ? "desk" : oldName;
+  go(Math.max(0, views.findIndex(view => view[0] === name)), oldName !== name);
+}
 photo.onload = () => photo.classList.add("change");
 photo.onerror = () => showNotice("Не удалось загрузить этот вид");
 addEventListener("hashchange", fromHash);
