@@ -57,11 +57,28 @@ $("count").textContent = number(views.length);
 
 function center(parent, el, smooth) {
   const x = el.getBoundingClientRect().left - parent.getBoundingClientRect().left;
+  if (!parent.clientWidth) return;
   const left = parent.scrollLeft + x + (el.offsetWidth - parent.clientWidth) / 2;
   parent.scrollTo({left, behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto"});
 }
 
+// Coalesce rapid swipes so WebKit can keep the address on the current view.
+let hashTimer;
+let lastHashUpdate = -Infinity;
+function syncHash() {
+  const hash = "#" + views[index][0];
+  if (hash === location.hash) return;
+  const delay = 360 - (performance.now() - lastHashUpdate);
+  if (delay > 0) {
+    hashTimer = setTimeout(syncHash, Math.ceil(delay));
+    return;
+  }
+  history.replaceState(null, "", hash);
+  lastHashUpdate = performance.now();
+}
+
 function go(n, updateUrl = true) {
+  clearTimeout(hashTimer);
   index = (n + views.length) % views.length;
   const [slug, room, title] = views[index];
   const alternative = ["studio", "desk", "workbench"].includes(slug);
@@ -80,7 +97,7 @@ function go(n, updateUrl = true) {
   roomTabs.forEach((el, key) => el.setAttribute("aria-current", String(key === room)));
   center(rooms, roomTabs.get(room), updateUrl);
   center(rail, buttons[index][0], updateUrl);
-  if (updateUrl && location.hash !== "#" + slug) history.replaceState(null, "", "#" + slug);
+  if (updateUrl) syncHash();
   for (const i of [(index + 1) % views.length, (index + views.length - 1) % views.length]) {
     const prefetch = new Image();
     prefetch.fetchPriority = "low";
@@ -112,8 +129,11 @@ function recenter() {
 addEventListener("resize", recenter);
 document.querySelector(".browse").onclick = () => {
   overview.showModal();
-  buttons[index][1].focus({preventScroll:true});
-  buttons[index][1].scrollIntoView({block:"nearest"});
+  const item = buttons[index][1];
+  item.focus({preventScroll: true});
+  const top = item.getBoundingClientRect().top - overview.getBoundingClientRect().top;
+  const header = overview.querySelector(".menu").offsetHeight;
+  overview.scrollTop += top - header - 62;
 };
 document.querySelector(".dismiss").onclick = () => overview.close();
 overview.onclick = event => {
