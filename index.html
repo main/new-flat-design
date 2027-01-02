@@ -9,9 +9,9 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Галерея интерьеров. Гостиная, детская, спальня, прихожая и ванная.">
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="stylesheet" href="gallery.css">
-  <script src="views.js?v=3" defer></script>
-  <script src="gallery.js?v=2" defer></script>
+  <link rel="stylesheet" href="gallery.css?v=5">
+  <script src="views.js?v=5" defer></script>
+  <script src="gallery.js?v=5" defer></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -26,13 +26,14 @@
   <div class="wrap">
     <header>
       <a class="identity" href="#living"><img src="icon.svg" width="36" height="36" alt="">Дом у реки</a>
+      <nav id="apartments" aria-label="Квартира" hidden></nav>
       <nav id="rooms" aria-label="Комнаты"></nav>
-      <button class="browse" type="button" aria-haspopup="dialog" aria-controls="all"><svg aria-hidden="true"><use href="#grid"/></svg>Все виды</button>
+      <button class="browse" type="button" aria-label="Все виды" aria-haspopup="dialog" aria-controls="all"><svg aria-hidden="true"><use href="#grid"/></svg>Все виды</button>
     </header>
     <main aria-label="Галерея" aria-roledescription="карусель">
       <div class="canvas">
         <div id="backdrop"></div>
-        <button type="button" id="view" aria-label="Развернуть изображение"><img id="photo" src="images/full/living-white-navy.webp" fetchpriority="high" alt="Гостиная · От кухни к окну" draggable="false"></button>
+        <button type="button" id="view" aria-label="Развернуть изображение"><img id="photo" fetchpriority="high" alt="" draggable="false"></button>
         <button class="round prev" aria-label="Предыдущий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <button class="round next" aria-label="Следующий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         <button class="round mode" aria-label="Развернуть изображение" title="Развернуть"><svg aria-hidden="true"><use href="#expand"/></svg></button>
@@ -43,7 +44,7 @@
           <h1 id="caption">От кухни к окну</h1>
         </div>
         <div class="actions">
-          <span class="number"><b id="position">01</b><span>/</span><span id="count">18</span></span>
+          <span class="number"><b id="position">01</b><span>/</span><span id="count"></span></span>
           <button class="copy" aria-label="Скопировать ссылку на этот вид" title="Скопировать ссылку на этот вид"><svg aria-hidden="true"><use href="#link"/></svg></button>
           <button class="mobile prev" aria-label="Предыдущий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <button class="mobile next" aria-label="Следующий вид"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
